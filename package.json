@@ -15,6 +15,7 @@
     "android:init": "npm run tauri -w apps/companion -- android init",
     "android": "npm run tauri -w apps/companion -- android dev",
     "android:build": "npm run tauri -w apps/companion -- android build --apk --target aarch64 armv7",
-    "test": "cargo test -p coach-core"
+    "test": "cargo test -p coach-core",
+    "test:ui": "node --test \"packages/ui/tests/*.test.js\""
   }
 }
