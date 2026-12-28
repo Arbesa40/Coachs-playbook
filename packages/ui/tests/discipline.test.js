@@ -38,3 +38,15 @@ test("a red card sends off for good", () => {
 test("cards for the other team are ignored", () => {
   assert.deepEqual(suspensions(rugby15, [{ kind: "yellow", team: "them", clock: 0 }], 10), []);
 });
+
+test("a second football yellow is a red", () => {
+  const events = [{ kind: "yellow", player_id: "p4", clock: 100 }, { kind: "yellow", player_id: "p4", clock: 2000 }];
+  const out = suspensions(football, events, 2100);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].sentOff, true);
+  assert.match(out[0].label, /Second yellow/);
+});
+
+test("one football yellow doesn't send off", () => {
+  assert.deepEqual(suspensions(football, [{ kind: "yellow", player_id: "p4", clock: 100 }], 200), []);
+});
